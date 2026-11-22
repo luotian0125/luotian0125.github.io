@@ -156,27 +156,6 @@
     /* Mobile */
 
     @media (max-width: 600px) {
-      .about-row {
-        display: flex;
-        flex-direction: column-reverse;
-      }
-
-      .about-copy,
-      .about-portrait {
-        display: block;
-        box-sizing: border-box;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .about-portrait {
-        text-align: center;
-      }
-
-      .about-portrait img {
-        max-width: 220px !important;
-      }
-
       .publication-row td {
         display: block;
         box-sizing: border-box;
@@ -387,24 +366,81 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 #awards .award-year { flex-shrink:0; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
 @media(max-width:480px) { #awards .award-row { gap:12px; } }
 
-    /* About: icons and collaboration invitation */
+    /* About */
+    .about-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(120px, 24%, 184px);
+      align-items: start;
+      gap: clamp(20px, 4vw, 32px);
+      padding: 18px 2.5% 22px;
+    }
+
+    .about-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35em;
+      margin: 0 0 16px;
+      color: var(--ink);
+      font-size: clamp(25px, 4vw, 30px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .about-name [lang] {
+      font-size: 0.88em;
+    }
+
+    .about-name-divider {
+      color: var(--line);
+    }
+
+    #astronaut-btn {
+      align-self: center;
+      font-size: 0.64em;
+      cursor: pointer;
+    }
+
+    #astronaut-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .about-portrait {
+      padding-block-start: 4px;
+    }
+
+    .about-portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .about-paragraph,
+    .collaboration-note {
+      display: grid;
+      grid-template-columns: 1.3em minmax(0, 1fr);
+      gap: 0.55em;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .about-paragraph {
+      margin: 0 0 12px;
+    }
+
     .about-icon {
-      display: inline-block;
-      margin-inline-end: 0.3em;
+      text-align: center;
     }
 
     .collaboration-note {
-      display: flex;
-      align-items: baseline;
-      gap: 0.65em;
-      margin: 14px 0 12px;
-      padding: 12px 15px;
-      border: 1px solid var(--accent-line);
-      border-inline-start: 3px solid var(--accent);
+      margin: 14px 0 0;
+      padding: 11px 12px;
+      border: 1px solid #e3e7f1;
       border-radius: 8px;
-      background: var(--accent-soft);
+      background: #f7f8fc;
       color: var(--ink);
-      line-height: 1.6;
     }
 
     .collaboration-note strong {
@@ -414,6 +450,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
     .collaboration-note a {
       text-decoration: underline;
       text-underline-offset: 0.18em;
+    }
+
+    .about-copy .contact-links {
+      margin: 14px 0 0;
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--line);
+    }
+
+    @media (max-width: 600px) {
+      .about-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-inline: 4%;
+      }
+
+      .about-portrait {
+        grid-row: 1;
+        width: 112px;
+        padding-block-start: 0;
+      }
     }
 
 </style>
@@ -436,31 +492,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
         <td>
 
           <!-- About -->
-          <table id="about" class="page-section" style="width:100%; border-spacing:0;">
-            <tbody>
-              <tr class="about-row">
+          <section id="about" class="page-section about-row" aria-labelledby="about-name">
+                <div class="about-copy">
+                  <h1 class="about-name" id="about-name">
+                    <span>Tian Luo</span>
+                    <span class="about-name-divider" aria-hidden="true">|</span>
+                    <span lang="zh">罗天</span>
+                    <span id="astronaut-btn" role="button" tabindex="0"
+                          title="Copy bio" aria-label="Copy bio">🧑‍🚀</span>
+                  </h1>
 
-                <td class="about-copy" style="padding:2.5%; width:68%; vertical-align:middle;">
-
-                  <p style="text-align:center;">
-                    <name>
-                      Tian Luo &nbsp;|&nbsp; 罗天
-                      <span id="astronaut-btn" role="button" tabindex="0"
-                            title="Copy bio" aria-label="Copy bio"
-                            style="cursor:pointer;">🧑‍🚀</span>
-                    </name>
-                  </p>
-
-                  <p>
-                    <span class="about-icon" aria-hidden="true">👋</span>Hello! I am an undergraduate student at
-                    <a href="https://www.scu.edu.cn/" target="_blank" rel="noopener noreferrer">
-                      <strong>Sichuan University</strong>
-                    </a>,
-                    pursuing dual bachelor's degrees in
-                    <strong>Mathematics</strong> and <strong>Artificial Intelligence</strong>.
-                    My research interests lie in <strong>AI for Science (AI4S)</strong>,
-                    <strong>Large Language Models (LLMs)</strong>, and
-                    <strong>scalable physical intelligence</strong>.
+                  <p class="about-paragraph">
+                    <span class="about-icon" aria-hidden="true">👋</span>
+                    <span>
+                      Hello! I am an undergraduate student at
+                      <a href="https://www.scu.edu.cn/" target="_blank" rel="noopener noreferrer"><strong>Sichuan University</strong></a>,
+                      pursuing dual bachelor's degrees in
+                      <strong>Mathematics</strong> and <strong>Artificial Intelligence</strong>.
+                      My research interests lie in <strong>AI for Science (AI4S)</strong>,
+                      <strong>Large Language Models (LLMs)</strong>, and
+                      <strong>scalable physical intelligence</strong>.
+                    </span>
                   </p>
 
                   <!-- <p>
@@ -470,21 +522,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
                     </a>,
                     advised by Assistant Professor <strong>Kun Li</strong>.
                   </p> -->
-                    <p>
-                      <span class="about-icon" aria-hidden="true">🔬</span>Currently, I am keeping abreast of recent advances in <strong>LLM reasoning</strong>,
+                  <p class="about-paragraph">
+                    <span class="about-icon" aria-hidden="true">🔬</span>
+                    <span>
+                      Currently, I am keeping abreast of recent advances in <strong>LLM reasoning</strong>,
                       <strong>generative AI</strong>, and other cutting-edge fields.
                       I look forward to exploring potential research collaborations and pursuing
                       <strong>PhD opportunities</strong>.
                       Please feel free to <a href="mailto:luotian0125@gmail.com">contact me</a>.
-                    </p>
+                    </span>
+                  </p>
 
                   <p class="collaboration-note">
-                    <span aria-hidden="true">🤝</span>
+                    <span class="about-icon" aria-hidden="true">🤝</span>
                     <span><strong>I'm looking for long-term collaborators</strong> in Discovery AI, LLMs, and Physical Intelligence.
                       Please feel free to reach out by <a href="mailto:luotian0125@gmail.com">email</a>.</span>
                   </p>
-
-                  <div style="width:100%; height:1px; background:linear-gradient(to right, transparent, #ccc 20%, #ccc 80%, transparent); margin:10px 0;"></div>
 
                   <p class="contact-links">
 
@@ -543,17 +596,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
                     </a>
 
                   </p>
-                </td>
+                </div>
 
-                <td class="about-portrait" style="padding:2.5%; width:40%; max-width:40%;">
-                  <img src="images/paper/TianLuo.png"
-                       alt="Tian Luo"
-                       style="width:85%; max-width:85%; border-radius:8px;">
-                </td>
-
-              </tr>
-            </tbody>
-          </table>
+                <div class="about-portrait">
+                  <img src="images/paper/TianLuo.png" alt="Tian Luo">
+                </div>
+          </section>
 
 
           <!-- News -->
