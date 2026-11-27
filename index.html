@@ -226,7 +226,7 @@
     .publication-details { min-width:0; line-height:1.6; overflow-wrap:anywhere; }
     .publication-details papertitle { display:block; font-weight:600; font-size:15px; line-height:1.45; color:#997022; }
     .publication-details .paper-authors { font-size:13px; margin:9px 0; }
-    .publication-details > p:last-child { margin-bottom:0; font-size:13px; }
+    .publication-details > p:last-of-type { margin-bottom:0; font-size:13px; }
     .publication-details em { font-size:12px; color:#756347; }
     @media(max-width:600px) { .publication-card { grid-template-columns:1fr; padding:18px; gap:16px; } .publication-visual img { max-width:260px; } .publication-filters { gap:7px; } .publication-filters button { padding:8px 11px; } }
     /* News: a restrained gold timeline with consistent emphasis. */
@@ -413,6 +413,44 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
     .collaboration-invitation a {
       text-decoration: underline;
       text-underline-offset: 0.18em;
+    }
+
+    /* Publication links */
+    .publication-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .publication-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      box-sizing: border-box;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--secondary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .publication-links .paper-link-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent-hover);
+    }
+
+    .publication-links a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
     }
 
 </style>
@@ -629,6 +667,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
                       instantaneous crystal snapshots, enabling physically grounded and
                       transferable long-horizon atomistic evolution.
                     </p>
+                    <div class="publication-links" role="group" aria-label="AtomWorld-Mem links">
+                      <a class="paper-link-primary" href="https://neurips.cc/virtual/2026/loc/sydney/poster/155270"
+                         target="_blank" rel="noopener noreferrer">Paper</a>
+                      <a href="https://arxiv.org/abs/2609.31133"
+                         target="_blank" rel="noopener noreferrer">Arxiv</a>
+                    </div>
                   </div></article>
 <!-- <article class="publication-card" data-categories="ai4s physical-intelligence"><div class="publication-visual">
                     <img class="publication-image"
