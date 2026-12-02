@@ -453,6 +453,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
       color: var(--accent-hover);
     }
 
+    #awards .awards-selected {
+      display: inline-block;
+      margin-inline-start: 0.25em;
+      color: var(--muted);
+      font-size: 0.64em;
+      font-weight: 400;
+    }
+
 </style>
 </head>
 
@@ -792,7 +800,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 
           <!-- Awards and Honors -->
           <section id="awards" class="page-section" style="padding:10px 2.5%;">
-            <heading>Awards and Honors</heading>
+            <heading>Awards and Honors <small class="awards-selected">(selected)</small></heading>
 
             <ul class="awards-list">
               <li><div class="award-row"><span class="award-name">National Scholarship</span><span class="award-year">2025, 2026</span></div></li>
@@ -1030,5 +1038,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 </script>
 </body>
 </html>
-
 
